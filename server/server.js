@@ -23,11 +23,10 @@ app.get('/', (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-// Local machine par test karne ke liye (Vercel par ye khud handle hota hai)
 if (process.env.NODE_ENV !== 'production') {
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-  });
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 }
 
-module.exports = app; // <-- Ye line Vercel ke liye BOHOT zaroori hai
+// Vercel ke liye export (Zaroori hai)
+module.exports = app; 
