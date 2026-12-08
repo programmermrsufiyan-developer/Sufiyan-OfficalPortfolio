@@ -2,7 +2,7 @@
   "version": 2,
   "builds": [
     {
-      "src": "package.json",
+      "src": "app/package.json",
       "use": "@vercel/static-build",
       "config": { "distDir": "dist" }
     },
@@ -17,11 +17,12 @@
       "dest": "server/server.js"
     },
     {
-      "handle": "filesystem"
+      "src": "/assets/(.*)",
+      "dest": "app/dist/assets/$1"
     },
     {
       "src": "/(.*)",
-      "dest": "/dist/index.html"
+      "dest": "app/dist/index.html"
     }
   ]
 }
