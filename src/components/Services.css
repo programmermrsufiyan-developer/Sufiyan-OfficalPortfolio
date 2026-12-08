@@ -1,0 +1,510 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap');
+
+/* =========================================
+   SERVICES PAGE - PURE BLUE GLOW (No Orange)
+   ========================================= */
+
+/* Hero.css, Services.css, waghera mein sab se upar */
+.hero-outer-wrapper {
+  width: 100%;
+  height: 100%;
+  /* <-- 100vh ki jagah 100% karein */
+  background-color: #FFFFFF !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+.hero-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* STRICTLY BLUE GLOW (No Orange, No Red) */
+.hero-bg-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90vw;
+  height: 90vw;
+  /* Forcefully Blue Gradient */
+  background: radial-gradient(circle, rgba(0, 150, 255, 0.15) 0%, rgba(0, 150, 255, 0.05) 40%, transparent 70%) !important;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  filter: blur(50px);
+  /* Smooth glow */
+}
+
+/* Card ke background ko 100% solid white karein */
+.services-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  max-height: 85%;
+  background: #FFFFFF !important;
+  /* Solid White */
+  border: 1px solid rgba(0, 31, 63, 0.08);
+  border-radius: 24px;
+  padding: 50px;
+  box-shadow: 0 20px 50px rgba(0, 31, 63, 0.05) !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slow-breathe {
+  animation: breathe 10s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  0% {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* --- NAVBAR --- */
+.hero-nav {
+  position: relative;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 60px;
+}
+
+.logo {
+  color: #001F3F !important;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: 1.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  background: rgba(0, 31, 63, 0.05) !important;
+  padding: 6px;
+  border-radius: 50px;
+  border: 1px solid rgba(0, 31, 63, 0.1);
+}
+
+.nav-links button {
+  background: transparent;
+  border: none;
+  color: #6B7280 !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Services.css mein update karein */
+.nav-links button:hover {
+  color: white !important;
+  background: #003366 !important;
+  box-shadow: 0 4px 15px rgba(0, 31, 63, 0.2);
+}
+
+.nav-links button.active {
+  color: white !important;
+  background: #003366 !important;
+  box-shadow: 0 4px 15px rgba(0, 31, 63, 0.2);
+}
+
+.pattern-btn {
+  position: relative;
+  overflow: hidden;
+  background-color: #003366;
+  color: white !important;
+  border: none;
+  z-index: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 31, 63, 0.2);
+}
+
+.pattern-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../assets/blue-pattern.jpg');
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.pattern-btn:hover::before {
+  transform: scale(1.2) rotate(3deg);
+}
+
+.nav-btn {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.4s ease;
+}
+
+.nav-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 25px rgba(0, 31, 63, 0.3);
+}
+
+.nav-btn .nav-icon {
+  transition: transform 0.4s ease;
+  font-size: 1.1rem;
+}
+
+.nav-btn:hover .nav-icon {
+  transform: translateX(4px) rotate(-45deg);
+}
+
+.services-split-container {
+  flex: 1;
+  display: flex;
+  padding: 0 60px 30px 60px;
+  z-index: 10;
+  position: relative;
+  gap: 50px;
+  height: 100%;
+  /* <-- calc(100vh - 80px) ki jagah 100% karein */
+  min-height: 0;
+  align-items: center;
+}
+
+/* --- LEFT PANEL --- */
+.services-left-panel {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.panel-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  color: #001F3F !important;
+  margin-bottom: 30px;
+  letter-spacing: 0.02em;
+}
+
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.category-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  background: transparent;
+}
+
+.category-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 31, 63, 0.04);
+  border-radius: 12px;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+
+.category-item.active::before {
+  opacity: 1;
+  transform: scale(1);
+  background: #FFFFFF;
+  box-shadow: 0 10px 30px rgba(0, 31, 63, 0.06);
+}
+
+.category-item:hover {
+  transform: translateX(8px);
+}
+
+.cat-number {
+  font-family: 'Anton', sans-serif;
+  color: rgba(0, 31, 63, 0.2);
+  font-size: 1.2rem;
+  transition: color 0.4s ease;
+}
+
+.category-item.active .cat-number {
+  color: #003366;
+}
+
+.cat-title {
+  color: #6B7280;
+  font-size: 1.1rem;
+  font-weight: 600;
+  flex: 1;
+  transition: color 0.4s ease;
+}
+
+.category-item.active .cat-title {
+  color: #001F3F;
+}
+
+.cat-arrow {
+  color: #003366;
+  opacity: 0;
+  transform: translateX(-15px);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.category-item.active .cat-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* =========================================
+   RIGHT PANEL (FIXED: No text fading)
+   ========================================= */
+.services-right-panel {
+  width: 60%;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.giant-bg-number {
+  position: absolute;
+  top: 50%;
+  right: 5%;
+  transform: translateY(-50%);
+  font-family: 'Anton', sans-serif;
+  font-size: 30rem;
+  color: rgba(0, 31, 63, 0.02);
+  z-index: 0;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.services-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: auto;
+  /* <-- height 100% hata kar auto karein */
+  max-height: 85%;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 31, 63, 0.08);
+  border-radius: 24px;
+  padding: 35px 40px;
+  /* <-- Padding kam ki (pehle 50px thi) */
+  box-shadow: 0 20px 50px rgba(0, 31, 63, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Navbar se gap dene ke liye top margin */
+  margin-top: 20px;
+}
+
+.details-header {
+  margin-bottom: 20px; /* <-- Pehle 30px tha, ab 20px karein */
+}
+
+.details-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #003366;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.details-label::before {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 2px;
+  background: #003366;
+}
+
+.details-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  color: #001F3F !important;
+  margin-top: 15px;
+  line-height: 1;
+}
+
+.details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 10px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0; /* <-- Pehle 16px tha, ab 12px karein */
+  border-bottom: 1px solid rgba(0, 31, 63, 0.08);
+  transition: all 0.4s ease;
+  cursor: default;
+  opacity: 1 !important; 
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-item::before {
+  content: "—";
+  color: #003366;
+  font-weight: 700;
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.detail-item:hover {
+  padding-left: 10px;
+  border-bottom-color: rgba(0, 31, 63, 0.2);
+}
+
+.detail-item:hover::before {
+  transform: scaleX(1.5);
+  color: #0096FF;
+}
+
+.detail-item span {
+  color: #001F3F;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+/* =========================================
+   ANIMATIONS
+   ========================================= */
+.slow-reveal {
+  opacity: 0;
+  transform: translateY(15px);
+  filter: blur(3px);
+  animation: slowSlideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slowSlideUp {
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.anim-slide-down {
+  opacity: 0;
+  transform: translateY(-30px);
+  animation: slideDownAnim 1s ease forwards;
+}
+
+.anim-slide-right {
+  opacity: 0;
+  transform: translateX(-40px);
+  animation: slideRightAnim 1.2s ease forwards;
+}
+
+.anim-slide-left {
+  opacity: 0;
+  transform: translateX(40px);
+  animation: slideLeftAnim 1.2s ease forwards;
+}
+
+@keyframes slideDownAnim {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideRightAnim {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideLeftAnim {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+  .services-split-container {
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px 20px;
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .services-left-panel,
+  .services-right-panel {
+    width: 100%;
+  }
+
+  .giant-bg-number {
+    display: none;
+  }
+
+  .services-card {
+    max-height: none;
+    padding: 25px;
+  }
+}
+
+/* =========================================
+   PATTERN TEXT MAGIC
+   ========================================= */
+.pattern-text {
+  background-image: url('../assets/blue-pattern.jpg');
+  background-size: cover;
+  background-position: center;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+  /* Forcefully transparent taake pattern nazar aaye */
+  background-color: #003366;
+  /* Fallback agar image load na ho */
+}

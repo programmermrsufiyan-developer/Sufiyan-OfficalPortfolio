@@ -1,0 +1,186 @@
+/* =========================================
+   GLOBAL NAVBAR - SMOOTH POP & GLOW HOVER
+   ========================================= */
+
+.global-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  box-sizing: border-box;
+  background: transparent;
+}
+
+.logo {
+  color: #001F3F !important;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 1.5px;
+}
+
+/* Nav Links Container */
+.nav-links {
+  display: flex;
+  gap: 6px;
+  /* Links ke darmiyan space */
+  background: rgba(0, 31, 63, 0.04) !important;
+  padding: 6px;
+  border-radius: 50px;
+  border: 1px solid rgba(0, 31, 63, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+/* =========================================
+   NAVBAR LINKS HOVER WITH PATTERN
+   ========================================= */
+
+.nav-links button {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: #6B7280 !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow: hidden;
+  /* Pattern ko button ke andar rakhne ke liye */
+  z-index: 1;
+}
+
+/* Ye pattern ko background mein add karega (Initially invisible) */
+.nav-links button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../assets/blue-pattern.jpg');
+  background-size: cover;
+  background-position: center;
+  border-radius: 50px;
+  z-index: -1;
+  opacity: 0;
+  /* Pehle chupa hua hoga */
+  transform: scale(0.8);
+  /* Thora sa chota hoga */
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* HOVER EFFECT (Blue background ki jagah pattern aayega) */
+.nav-links button:hover {
+  color: white !important;
+  background: transparent !important;
+  /* Solid blue hata diya */
+  box-shadow: 0 8px 20px rgba(0, 31, 63, 0.25);
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Hover par pattern ko smoothly show karega */
+.nav-links button:hover::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ACTIVE STATE (Jo page open hai, us par bhi pattern rahega) */
+.nav-links button.active {
+  color: white !important;
+  background: transparent !important;
+  box-shadow: 0 4px 15px rgba(0, 31, 63, 0.2);
+}
+
+.nav-links button.active::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Let's Talk Button */
+.pattern-btn {
+  position: relative;
+  overflow: hidden;
+  background-color: #003366;
+  color: white !important;
+  border: none;
+  z-index: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 31, 63, 0.2);
+}
+
+.pattern-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../assets/blue-pattern.jpg');
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.pattern-btn:hover::before {
+  transform: scale(1.3) rotate(3deg);
+}
+
+.nav-btn {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.4s ease;
+}
+
+.nav-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 20px rgba(0, 31, 63, 0.3);
+}
+
+.nav-btn .nav-icon {
+  transition: transform 0.4s ease;
+  font-size: 1rem;
+}
+
+.nav-btn:hover .nav-icon {
+  transform: translateX(4px) rotate(-45deg);
+}
+
+/* Animations */
+.anim-slide-down {
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: slideDownAnim 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideDownAnim {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 1024px) {
+  .global-nav {
+    padding: 15px 20px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+}
+

@@ -1,0 +1,459 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap');
+
+/* =========================================
+   WORK PAGE - SMOOTH & PREMIUM LIST
+   ========================================= */
+
+.hero-outer-wrapper {
+  width: 100vw;
+  height: 100vh;
+  background-color: #FFFFFF !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+.hero-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-bg-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80vw;
+  height: 80vw;
+  background: radial-gradient(circle, rgba(0, 51, 102, 0.04) 0%, transparent 60%) !important;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --- MAIN LAYOUT --- */
+.work-container {
+  flex: 1;
+  display: flex;
+  padding: 0 60px 30px 60px;
+  z-index: 10;
+  position: relative;
+  gap: 50px;
+  height: calc(100vh - 80px);
+  min-height: 0;
+  align-items: center;
+}
+
+/* --- LEFT SIDE (Project List) --- */
+.work-list-panel {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+/* Projects.css mein ye hissa update karein */
+/* Projects.css mein .work-title update karein */
+.work-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: 1.5px;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* Color ko transparent karein taake pattern nazar aaye */
+  color: transparent !important;
+}
+
+/* Pattern Magic Class */
+.pattern-text {
+  background-image: url('../assets/blue-pattern.jpg');
+  background-size: cover;
+  background-position: center;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
+  background-color: #003366;
+  /* Fallback */
+}
+
+/* WORKS - Solid Navy Blue (Clean & Professional) */
+.work-title .outline-text {
+  color: #001F3F;
+  /* Solid Navy Blue */
+  -webkit-text-stroke: 0px;
+  /* Outline hata diya */
+  letter-spacing: 1.5px;
+  /* Letters ko thora khula rakha */
+}
+
+.work-title .outline-text {
+  color: rgba(0, 31, 63, 0.2);
+  /* Halka transparent Navy */
+  -webkit-text-stroke: 0px;
+  letter-spacing: 1.5px;
+}
+
+/* The Scrollable Area */
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 65vh;
+  overflow-y: auto;
+  padding-right: 15px;
+  padding-bottom: 40px;
+
+  /* 1. SCROLLBAR HIDDEN */
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE */
+
+  /* 2. FADE EFFECT AT BOTTOM */
+  mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+}
+
+.project-list::-webkit-scrollbar {
+  display: none;
+  /* Chrome/Safari */
+}
+
+/* List Item */
+.project-list-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 24px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+/* Hover Effect */
+.project-list-item:hover {
+  background: rgba(0, 31, 63, 0.03);
+  transform: translateX(8px);
+}
+
+/* Active State (Selected Project) */
+.project-list-item.active {
+  background: #FFFFFF;
+  border-color: rgba(0, 31, 63, 0.08);
+  transform: translateX(12px);
+  box-shadow: 0 10px 30px rgba(0, 31, 63, 0.06);
+}
+
+/* Number */
+.p-index {
+  font-family: 'Anton', sans-serif;
+  color: rgba(0, 31, 63, 0.2);
+  font-size: 1.1rem;
+  transition: all 0.4s ease;
+}
+
+.project-list-item.active .p-index {
+  color: #003366;
+}
+
+/* Title & Category */
+.p-info h3 {
+  color: #6B7280;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  transition: all 0.4s ease;
+}
+
+.project-list-item.active .p-info h3 {
+  color: #001F3F;
+}
+
+.p-info p {
+  color: rgba(0, 31, 63, 0.4);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 4px 0 0 0;
+  transition: all 0.4s ease;
+}
+
+.project-list-item.active .p-info p {
+  color: #003366;
+}
+
+/* Arrow */
+.p-arrow {
+  margin-left: auto;
+  color: #003366;
+  opacity: 0;
+  transform: translateX(-15px);
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.project-list-item.active .p-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* --- RIGHT SIDE (Browser Mockup) --- */
+.work-display-panel {
+  width: 60%;
+  height: 85%;
+  /* Thora adjust kiya taake balance lage */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.browser-mockup {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 31, 63, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 31, 63, 0.1);
+
+  /* Smooth Fade Animation */
+  animation: mockupFade 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes mockupFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.98) translateY(10px);
+    filter: blur(4px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Browser Header */
+.browser-header {
+  height: 40px;
+  background: #F3F4F6;
+  border-bottom: 1px solid rgba(0, 31, 63, 0.08);
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  gap: 15px;
+  flex-shrink: 0;
+}
+
+.b-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.b-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0, 31, 63, 0.2);
+}
+
+.b-dots span:nth-child(1) {
+  background: #FF5F56;
+}
+
+.b-dots span:nth-child(2) {
+  background: #FFBD2E;
+}
+
+.b-dots span:nth-child(3) {
+  background: #27C93F;
+}
+
+.b-url {
+  flex: 1;
+  background: #FFFFFF;
+  color: #6B7280;
+  font-size: 0.75rem;
+  padding: 6px 15px;
+  border-radius: 6px;
+  text-align: center;
+  font-family: monospace;
+  border: 1px solid rgba(0, 31, 63, 0.05);
+}
+
+.b-icon {
+  color: #6B7280;
+}
+
+/* Browser Body */
+.browser-body {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #FFFFFF;
+  display: block;
+  cursor: pointer;
+}
+
+.project-screenshot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.browser-mockup:hover .project-screenshot {
+  transform: scale(1.03);
+}
+
+/* Hover Overlay */
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 31, 63, 0.7);
+  /* Navy Blue Tint */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.browser-mockup:hover .image-overlay {
+  opacity: 1;
+}
+
+.overlay-content {
+  text-align: center;
+  transform: translateY(20px);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.browser-mockup:hover .overlay-content {
+  transform: translateY(0);
+}
+
+.overlay-content h3 {
+  font-family: 'Anton', sans-serif;
+  color: white;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.overlay-content p {
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 400px;
+  margin: 0 auto 25px auto;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.visit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #FFFFFF;
+  color: #001F3F;
+  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.visit-btn:hover {
+  background: #001F3F;
+  color: white;
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* --- ANIMATIONS --- */
+.anim-slide-down {
+  opacity: 0;
+  transform: translateY(-30px);
+  animation: slideDownAnim 1s ease forwards;
+}
+
+.anim-slide-right {
+  opacity: 0;
+  transform: translateX(-40px);
+  animation: slideRightAnim 1.2s ease forwards;
+}
+
+.anim-slide-left {
+  opacity: 0;
+  transform: translateX(40px);
+  animation: slideLeftAnim 1.2s ease forwards;
+}
+
+@keyframes slideDownAnim {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideRightAnim {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideLeftAnim {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+  .work-container {
+    flex-direction: column;
+    gap: 20px;
+    padding: 10px 20px;
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .work-list-panel,
+  .work-display-panel {
+    width: 100%;
+  }
+
+  .project-list {
+    max-height: none;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .browser-mockup {
+    height: 400px;
+  }
+}

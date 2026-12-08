@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap');
+
+/* =========================================
+   HERO PAGE - WHITE & NAVY BLUE THEME (FIXED)
+   ========================================= */
+
+/* Hero.css, Services.css, waghera mein sab se upar */
+.hero-outer-wrapper {
+  width: 100%;
+  height: 100%; /* <-- 100vh ki jagah 100% karein */
+  background-color: #FFFFFF !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden; 
+}
+
+.hero-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-bg-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(0, 51, 102, 0.08) 0%, transparent 60%);
+  border-radius: 50%;
+  animation: pulseGlow 8s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes pulseGlow {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  100% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+}
+
+/* =========================================
+   NAVBAR (Hover & Active States Fixed)
+   ========================================= */
+.hero-nav {
+  position: relative;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 60px;
+}
+
+.logo {
+  color: #001F3F !important;
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: 1.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px; 
+  background: rgba(0, 31, 63, 0.05) !important; 
+  padding: 6px;
+  border-radius: 50px;
+  border: 1px solid rgba(0, 31, 63, 0.1);
+}
+
+.nav-links button {
+  background: transparent;
+  border: none;
+  color: #6B7280 !important; 
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover State: Text white hoga aur background blue */
+.nav-links button:hover {
+  color: white !important; 
+  background: #003366 !important; 
+  box-shadow: 0 4px 15px rgba(0, 31, 63, 0.2);
+}
+
+/* Active State: Jo page open hai */
+.nav-links button.active {
+  color: white !important;
+  background: #003366 !important; 
+  box-shadow: 0 4px 15px rgba(0, 31, 63, 0.2);
+}
+
+/* =========================================
+   PATTERN ANIMATION MAGIC
+   ========================================= */
+.pattern-btn {
+  position: relative;
+  overflow: hidden;
+  background-color: #003366; 
+  color: white !important;
+  border: none;
+  z-index: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 31, 63, 0.2);
+}
+
+.pattern-btn::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image: url('../assets/blue-pattern.jpg');
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.pattern-btn:hover::before {
+  transform: scale(1.3) rotate(3deg);
+}
+
+.nav-btn {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.4s ease;
+}
+
+.nav-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 25px rgba(0, 31, 63, 0.3);
+}
+
+.nav-btn .nav-icon {
+  transition: transform 0.4s ease;
+  font-size: 1.1rem;
+}
+
+.nav-btn:hover .nav-icon {
+  transform: translateX(4px) rotate(-45deg);
+}
+
+/* =========================================
+   CENTER IMAGE
+   ========================================= */
+.hero-image-container {
+  position: absolute;
+  bottom: -40px; 
+  left: 50%;
+  transform: translateX(-50%);
+  height: 92%; 
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.profile-img {
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center; 
+  -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 85%, transparent 100%);
+}
+
+/* =========================================
+   MASSIVE TEXT (WEB DEVELOPER) - Clean & Fixed
+   ========================================= */
+.hero-massive-text {
+  position: absolute;
+  bottom: 40px;
+  left: 60px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Anton', sans-serif !important; 
+  text-transform: uppercase;
+  line-height: 0.95; 
+}
+
+.hero-massive-text h1 {
+  font-size: clamp(4.5rem, 8vw, 9.5rem); 
+  font-weight: 400; 
+  margin: 0; 
+  padding: 0;
+  letter-spacing: 0.02em;
+}
+
+/* WEB Text Styles */
+.hero-massive-text h1.pattern-text {
+  background-image: url('../assets/blue-pattern.jpg');
+  background-size: cover;
+  background-position: center;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  background-color: #003366; 
+  display: block;
+  margin-bottom: 10px; 
+}
+
+/* DEVELOPER Text Styles (No Duplicates) */
+.hero-massive-text h1.outline-text {
+  color: #FFFFFF; 
+  -webkit-text-stroke: 3px #001F3F; 
+  display: block;
+}
+
+/* =========================================
+   BOTTOM RIGHT BIO
+   ========================================= */
+.hero-bio {
+  position: absolute;
+  bottom: 40px;
+  right: 60px;
+  width: 320px;
+  z-index: 20;
+  text-align: right;
+  min-height: 80px; 
+}
+
+.dynamic-bio-text {
+  color: #6B7280; 
+  font-size: 1.05rem;
+  line-height: 1.5;
+  font-weight: 500;
+  margin-bottom: 20px;
+  transition: filter 0.6s ease, opacity 0.6s ease;
+}
+
+.dynamic-bio-text.blur-active {
+  filter: blur(12px); 
+  opacity: 0.2; 
+}
+
+.bio-line {
+  width: 100%;
+  height: 2px;
+  background: rgba(0, 31, 63, 0.1);
+  transform-origin: right;
+  animation: lineGrow 1.5s ease forwards;
+  animation-delay: 1.2s;
+  transform: scaleX(0);
+}
+
+@keyframes lineGrow {
+  to { transform: scaleX(1); }
+}
+
+/* --- ENTRANCE ANIMATIONS --- */
+.anim-slide-down { opacity: 0; transform: translateY(-30px); animation: slideDownAnim 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.anim-slide-left { opacity: 0; transform: translateX(40px); animation: slideLeftAnim 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.anim-slide-up { opacity: 0; transform: translateY(40px); animation: slideUpAnim 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+.anim-scale-up {
+  opacity: 0;
+  transform: translate(-50%, 10px) scale(0.95) !important; 
+  animation: scaleUpAnim 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideDownAnim { to { opacity: 1; transform: translateY(0); } }
+@keyframes slideLeftAnim { to { opacity: 1; transform: translateX(0); } }
+@keyframes slideUpAnim { to { opacity: 1; transform: translateY(0); } }
+@keyframes scaleUpAnim { to { opacity: 1; transform: translate(-50%, 0) scale(1) !important; } }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+  .nav-links { display: none; }
+  .hero-image-container { height: 75%; }
+  .hero-massive-text { left: 20px; bottom: 20px; }
+  .hero-bio { right: 20px; bottom: 20px; width: 250px; }
+  .hero-nav { padding: 20px; }
+}
+
+@media (max-width: 768px) {
+  .hero-image-container { height: 60%; }
+  .hero-bio { display: none; }
+  .hero-massive-text { width: 100%; left: 0; align-items: center; text-align: center; }
+  .hero-massive-text h1 { font-size: clamp(4rem, 18vw, 8rem); }
+  .hero-massive-text h1.outline-text { -webkit-text-stroke: 2px #001F3F; } 
+}

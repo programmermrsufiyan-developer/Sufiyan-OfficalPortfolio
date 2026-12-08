@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap');
+
+/* =========================================
+   LET'S TALK PAGE - PERFECT CENTERED LAYOUT
+   ========================================= */
+
+.hero-outer-wrapper {
+  width: 100vw;
+  height: 100vh;
+  background-color: #FFFFFF !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+.hero-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-bg-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80vw;
+  height: 80vw;
+  background: radial-gradient(circle, rgba(0, 51, 102, 0.04) 0%, transparent 60%) !important;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --- MAIN LAYOUT --- */
+.talk-container {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding: 20px 60px 20px 60px; /* Upar aur neechay se thora gap diya */
+  z-index: 10;
+  height: calc(100vh - 80px);
+  min-height: 0;
+  align-items: center; /* Dono sides ko center align karega */
+}
+
+/* --- LEFT SIDE --- */
+.talk-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.talk-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(2.5rem, 4vw, 4.2rem); /* Size thora adjust kiya */
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+
+.talk-subtitle {
+  color: #6B7280;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  max-width: 420px;
+  margin-bottom: 20px;
+}
+
+/* Project Types Grid */
+.project-types-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.type-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 31, 63, 0.08);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.type-card:hover {
+  border-color: #003366;
+  box-shadow: 0 8px 20px rgba(0, 31, 63, 0.06);
+  transform: translateY(-2px);
+}
+
+.type-card.active {
+  background: rgba(0, 51, 102, 0.04);
+  border-color: #003366;
+  box-shadow: 0 8px 20px rgba(0, 31, 63, 0.08);
+}
+
+.type-icon {
+  font-size: 1.3rem;
+  color: #003366;
+}
+
+.type-card span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #001F3F;
+}
+
+.check-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: #003366;
+  font-size: 0.9rem;
+}
+
+/* Badges */
+.talk-badges {
+  display: flex;
+  gap: 10px;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 31, 63, 0.03);
+  padding: 6px 12px;
+  border-radius: 50px;
+  color: #6B7280;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid rgba(0, 31, 63, 0.05);
+}
+
+.badge svg { color: #003366; }
+
+/* --- RIGHT SIDE (FORM) --- */
+.talk-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+}
+
+.talk-form-card {
+  width: 100%;
+  max-width: 480px;
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 31, 63, 0.08);
+  border-radius: 20px;
+  padding: 25px; /* Padding kam ki taake card chota lage */
+  box-shadow: 0 20px 50px rgba(0, 31, 63, 0.06);
+  box-sizing: border-box;
+}
+
+.form-header { 
+  margin-bottom: 15px; 
+}
+
+.form-header h3 {
+  font-family: 'Anton', sans-serif;
+  color: #001F3F;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.form-header p { color: #6B7280; font-size: 0.8rem; }
+
+.talk-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Gap kam kiya */
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.input-group label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #001F3F;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+  width: 100%;
+  background: #F8F9FA;
+  border: 1px solid rgba(0, 31, 63, 0.08);
+  border-radius: 8px;
+  padding: 10px 12px; /* Padding kam ki */
+  color: #001F3F;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.input-group select {
+  cursor: pointer;
+  appearance: none;
+}
+
+.input-group textarea {
+  height: 75px; /* Textarea ki height kam ki (pehle 90px thi) */
+  resize: none;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+  border-color: #003366;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+}
+
+.talk-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px; /* Button padding kam ki */
+  margin-top: 5px;
+  background: #003366;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-sizing: border-box;
+}
+
+.talk-submit-btn:hover {
+  background: #001F3F;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 51, 102, 0.2);
+}
+
+/* --- ANIMATIONS --- */
+.anim-slide-right { opacity: 0; transform: translateX(-40px); animation: slideRightAnim 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.anim-slide-left { opacity: 0; transform: translateX(40px); animation: slideLeftAnim 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes slideRightAnim { to { opacity: 1; transform: translateX(0); } }
+@keyframes slideLeftAnim { to { opacity: 1; transform: translateX(0); } }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+  .talk-container {
+    grid-template-columns: 1fr;
+    padding: 10px 20px;
+    height: auto;
+    overflow-y: auto;
+    gap: 30px;
+  }
+  .talk-left { align-items: center; text-align: center; }
+  .project-types-grid { grid-template-columns: 1fr; width: 100%; }
+  .talk-badges { flex-direction: column; align-items: center; }
+  .talk-right { justify-content: center; }
+  .talk-form-card { padding: 20px; }
+  .input-row { grid-template-columns: 1fr; }
+}
