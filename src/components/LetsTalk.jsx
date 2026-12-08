@@ -26,7 +26,7 @@ const LetsTalk = ({ onNavigate, currentPage }) => {
     const briefData = { ...formData, projectType: selectedType };
 
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch('/api/letstalk', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
