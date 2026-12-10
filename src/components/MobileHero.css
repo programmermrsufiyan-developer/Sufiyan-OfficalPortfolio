@@ -1,0 +1,173 @@
+/* =========================================
+   MOBILE HERO - EXACT DESIGN
+   ========================================= */
+
+.mobile-hero-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+
+    background-image: url('../assets/mobile-bg.png');
+
+    /* Yahan change karein */
+    background-size: 110% auto;
+    /* Pehle 100% thi, ab thora sa chota (zoom out) kiya */
+    background-position: top center;
+    /* Image ko upar se center align rakha */
+
+    background-repeat: no-repeat;
+    background-color: #F8FAFC;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    z-index: 1;
+}
+
+.mobile-hero-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding-top: 120px; /* <-- Pehle 90px tha, ab 120px kar dein (text neechay aayega) */
+  padding-left: 25px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.mobile-text-section {
+  position: relative;
+  z-index: 20;
+  margin-top: 50px; /* <-- Ye line add karein (text neechay shift ho jayega) */
+}
+
+.mobile-web-text {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(3.2rem, 14vw, 4.2rem); /* Pehle 4rem/16vw tha, ab chota kiya */
+  color: #001F3F; 
+  margin: 0;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.mobile-dev-text {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(3.2rem, 14vw, 4.2rem); /* Pehle 4rem/16vw tha, ab chota kiya */
+  color: transparent; 
+  -webkit-text-stroke: 2px #001F3F;
+  margin-top: 5px; /* Gap thora kam kiya */
+  margin-bottom: 12px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Bio Line */
+.mobile-bio-line {
+    width: 45px;
+    height: 2px;
+    background: #003366;
+    margin-bottom: 15px;
+}
+
+.mobile-bio-text {
+  font-size: 0.85rem; /* Pehle 0.95rem tha, ab chota kiya */
+  line-height: 1.4;
+  color: #4B5563;
+  font-weight: 500;
+  max-width: 90%;
+  margin-bottom: 15px; /* Neechay ka gap kam kiya */
+  animation: textFadeIn 0.5s ease-out; 
+}
+
+@keyframes textFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   MOBILE LET'S TALK BUTTON WITH PATTERN
+   ========================================= */
+
+.mobile-talk-btn {
+  position: relative;
+  overflow: hidden; 
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  
+  /* Button ka size chota kiya */
+  padding: 10px 22px; 
+  font-size: 0.9rem;
+  
+  background-color: #003366; 
+  color: white !important;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0, 31, 63, 0.25);
+  cursor: pointer;
+  z-index: 1; 
+  transition: all 0.3s ease;
+}
+
+/* Blue Pattern Layer */
+.mobile-talk-btn::before {
+  content: "";
+  position: absolute;
+  top: 0; 
+  left: 0;
+  width: 100%; 
+  height: 100%;
+  background-image: url('../assets/blue-pattern.jpg');
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Mobile par jab button dabayein (click/touch karein) toh halka sa zoom hoga */
+.mobile-talk-btn:active::before {
+  transform: scale(1.3) rotate(3deg);
+}
+
+.mobile-talk-btn:active {
+  transform: scale(0.96);
+}
+
+.mobile-image-section {
+  position: absolute;
+  bottom: 90px; /* <-- Pehle 50px tha, ab 90px kar dein (image aur upar uthegi) */
+  right: -25%; 
+  width: 100%;
+  height: 55%; 
+  z-index: 5; 
+  pointer-events: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.mobile-profile-img {
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom right;
+    /* Image ko bottom right align kiya */
+
+    /* Image ko thora sa aur chota karne ke liye scale use kiya */
+    transform: scale(0.9);
+    transform-origin: bottom right;
+
+    /* Neechay se fog (fade) effect */
+    mask-image: linear-gradient(to bottom, #000 60%, transparent 95%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 95%);
+}

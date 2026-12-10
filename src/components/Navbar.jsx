@@ -16,7 +16,7 @@ const Navbar = ({ onNavigate, currentPage }) => {
 
   const handleNav = (page) => {
     onNavigate(page);
-    setIsMobileMenuOpen(false);
+    setIsMobileMenuOpen(false); 
   };
 
   return (
@@ -38,29 +38,41 @@ const Navbar = ({ onNavigate, currentPage }) => {
         ))}
       </div>
 
-      {/* Desktop Button - Sirf PC par dikhega */}
       <button className="nav-btn pattern-btn desktop-btn" onClick={() => handleNav('letstalk')}>
         Let's Talk <FiArrowRight className="nav-icon" />
       </button>
 
-      {/* Mobile Hamburger - Sirf Phone par dikhega */}
-      <button className="mobile-menu-btn" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+      {/* Button par 'active' class add ki hai animation ke liye */}
+      <button 
+        className={`mobile-menu-btn ${isMobileMenuOpen ? 'active' : ''}`} 
+        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+      >
         {isMobileMenuOpen ? <FiX /> : <FiMenu />}
       </button>
 
-      {/* Mobile Dropdown */}
+      {/* Menu Box */}
       <div className={`mobile-menu ${isMobileMenuOpen ? 'open' : ''}`}>
-        {navItems.map((item) => (
+        {navItems.map((item, index) => (
           <button 
             key={item.page}
             className={`mobile-link ${currentPage === item.page ? 'active' : ''}`}
             onClick={() => handleNav(item.page)}
+            /* Yahan Staggered Animation ka delay set kiya hai */
+            style={{ transitionDelay: isMobileMenuOpen ? `${index * 0.05 + 0.1}s` : '0s' }}
           >
-            {item.icon} {item.name}
+            <span className="mobile-icon">{item.icon}</span>
+            {item.name}
           </button>
         ))}
+        
         <div className="mobile-menu-divider"></div>
-        <button className="mobile-cta pattern-btn" onClick={() => handleNav('letstalk')}>
+        
+        <button 
+          className="mobile-cta" 
+          onClick={() => handleNav('letstalk')}
+          /* Button ko sab se aakhir mein aana chahiye */
+          style={{ transitionDelay: isMobileMenuOpen ? '0.4s' : '0s' }}
+        >
           Let's Talk <FiArrowRight />
         </button>
       </div>
