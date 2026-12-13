@@ -22,7 +22,7 @@ const MobileLetsTalk = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     const briefData = { ...formData, projectType: selectedType };
 
     try {
@@ -31,7 +31,7 @@ const MobileLetsTalk = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(briefData)
       });
-      
+
       const data = await response.json();
       if (data.success) {
         setIsSuccess(true);
@@ -51,7 +51,7 @@ const MobileLetsTalk = () => {
       <div className="mlt-bg-wave"></div>
 
       <div className="mobile-letstalk-content">
-        
+
         {/* HEADER */}
         <div className="mlt-header anim-fade-up" style={{ animationDelay: '0.1s' }}>
           <span className="mlt-tagline">— PROJECT BRIEF</span>
@@ -67,7 +67,7 @@ const MobileLetsTalk = () => {
         {/* SERVICE SELECTION GRID */}
         <div className="mlt-services-grid anim-fade-up" style={{ animationDelay: '0.2s' }}>
           {projectTypes.map((type) => (
-            <div 
+            <div
               key={type.id}
               className={`mlt-service-card ${selectedType === type.label ? 'active' : ''}`}
               onClick={() => setSelectedType(type.label)}
@@ -97,7 +97,7 @@ const MobileLetsTalk = () => {
               <label>Your Name</label>
               <input type="text" name="name" placeholder="John Doe" value={formData.name} onChange={handleChange} required />
             </div>
-            
+
             <div className="mlt-input-group">
               <label>Your Email</label>
               <input type="email" name="email" placeholder="john@example.com" value={formData.email} onChange={handleChange} required />
@@ -116,11 +116,11 @@ const MobileLetsTalk = () => {
 
             <div className="mlt-input-group">
               <label>Project Details</label>
-              <textarea 
-                name="message" 
-                placeholder={`I need help with ${selectedType.toLowerCase()}...`} 
-                value={formData.message} 
-                onChange={handleChange} 
+              <textarea
+                name="message"
+                placeholder={`I need help with ${selectedType.toLowerCase()}...`}
+                value={formData.message}
+                onChange={handleChange}
                 required
               ></textarea>
             </div>
@@ -133,6 +133,9 @@ const MobileLetsTalk = () => {
           </form>
         </div>
 
+      </div>
+      <div className="mobile-footer">
+        Designed & Built by <strong>Muhammed Sufiyan Awan</strong>
       </div>
     </div>
   );

@@ -28,9 +28,9 @@ const MobileAbout = () => {
             {/* Background Waves */}
             <div className="mabg-wave-top"></div>
             <div className="mabg-wave-bottom"></div>
-            
+
             <div className="mobile-about-content">
-                
+
                 {/* HEADER */}
                 <div className="mab-header anim-slide-down">
                     <span className="mab-tagline">— ABOUT ME</span>
@@ -54,7 +54,7 @@ const MobileAbout = () => {
                     <div className="mab-card-header">
                         <FiBookOpen /> <h3>EDUCATION</h3>
                     </div>
-                    
+
                     <div className="mab-timeline">
                         <div className="mab-timeline-item anim-fade-left" style={{ animationDelay: '0.3s' }}>
                             <div className="mab-t-dot"></div>
@@ -88,11 +88,11 @@ const MobileAbout = () => {
                     <div className="mab-card-header">
                         <FiAward /> <h3>MY CERTIFICATES</h3>
                     </div>
-                    
+
                     <div className="mab-cert-list">
                         {certificates.map((cert, index) => (
-                            <div 
-                                key={index} 
+                            <div
+                                key={index}
                                 className="mab-cert-item anim-fade-right"
                                 style={{ animationDelay: `${0.7 + (index * 0.05)}s` }}
                                 onClick={() => setSelectedCert(cert.img)}
@@ -119,7 +119,13 @@ const MobileAbout = () => {
                     <img src={selectedCert} alt="Certificate Preview" className="mab-modal-img" />
                 </div>
             )}
+
+            <div className="mobile-footer">
+                Designed & Built by <strong>Muhammed Sufiyan Awan</strong>
+            </div>
+
         </div>
+
     );
 };
 

@@ -27,9 +27,9 @@ const MobileProjects = ({ onNavigate }) => {
   return (
     <div className="mobile-projects-wrapper">
       <div className="mp-bg-wave"></div>
-      
+
       <div className="mobile-projects-content">
-        
+
         {/* HEADER */}
         <div className="mp-header">
           <span className="mp-tagline">— PORTFOLIO</span>
@@ -44,11 +44,11 @@ const MobileProjects = ({ onNavigate }) => {
         {/* PROJECTS LIST (Card Style) */}
         <div className="mp-projects-list">
           {projectsData.map((project, index) => (
-            <a 
-              key={index} 
-              href={project.url} 
-              target="_blank" 
-              rel="noreferrer" 
+            <a
+              key={index}
+              href={project.url}
+              target="_blank"
+              rel="noreferrer"
               className="mp-project-card"
               style={{ animationDelay: `${index * 0.1}s` }} // Staggered entry
             >
@@ -58,11 +58,11 @@ const MobileProjects = ({ onNavigate }) => {
                 <div className="mp-b-url">{project.url.replace('https://', '')}</div>
                 <FiFolder className="mp-b-icon" />
               </div>
-              
+
               {/* Browser Body (Image & Info) */}
               <div className="mp-browser-body">
                 <img src={project.image} alt={project.title} />
-                
+
                 {/* Overlay with Text & Button */}
                 <div className="mp-card-overlay">
                   <div className="mp-card-text">
@@ -78,6 +78,9 @@ const MobileProjects = ({ onNavigate }) => {
           ))}
         </div>
 
+      </div>
+      <div className="mobile-footer">
+        Designed & Built by <strong>Muhammed Sufiyan Awan</strong>
       </div>
     </div>
   );

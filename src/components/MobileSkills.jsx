@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import './MobileSkills.css';
 import { FiCode, FiAward, FiZap, FiHeart, FiCheckCircle } from 'react-icons/fi';
-import { FaDatabase, FaGithub, FaCode, FaCss3Alt } from 'react-icons/fa'; 
+import { FaDatabase, FaGithub, FaCode, FaCss3Alt } from 'react-icons/fa';
 import {
   SiHtml5, SiJavascript, SiReact, SiBootstrap,
   SiNodedotjs, SiPhp, SiLaravel, SiSharp, SiDotnet,
@@ -30,12 +30,12 @@ const MobileSkills = () => {
     "Databases": [
       { name: "MongoDB", icon: <SiMongodb color="#47A248" /> },
       { name: "MySQL", icon: <SiMysql color="#4479A1" /> },
-      { name: "SQL Server", icon: <FaDatabase color="#CC292B" /> }, 
+      { name: "SQL Server", icon: <FaDatabase color="#CC292B" /> },
     ],
     "Tools": [
       { name: "Git", icon: <SiGit color="#F05032" /> },
-      { name: "GitHub", icon: <FaGithub color="#181717" /> }, 
-      { name: "VS Code", icon: <FaCode color="#007ACC" /> }, 
+      { name: "GitHub", icon: <FaGithub color="#181717" /> },
+      { name: "VS Code", icon: <FaCode color="#007ACC" /> },
     ]
   };
 
@@ -76,12 +76,12 @@ const MobileSkills = () => {
 
   return (
     <div className="mobile-skills-wrapper">
-      
+
       <div className="bg-wave-top"></div>
       <div className="bg-wave-bottom"></div>
 
       <div className="mobile-skills-content">
-        
+
         {/* HEADER */}
         <div className="msk-header anim-slide-down">
           <span className="msk-tagline">— MY SKILLS</span>
@@ -97,7 +97,7 @@ const MobileSkills = () => {
         {/* TABS */}
         <div className="msk-tabs-container anim-fade-in">
           {Object.keys(skillsData).map((tab) => (
-            <button 
+            <button
               key={tab}
               className={`msk-tab ${activeTab === tab ? 'active' : ''}`}
               onClick={() => setActiveTab(tab)}
@@ -115,10 +115,10 @@ const MobileSkills = () => {
 
           <div className="msk-grid" key={`grid-${activeTab}`}>
             {skillsData[activeTab].map((skill, index) => (
-              <div 
-                className="msk-skill-card" 
+              <div
+                className="msk-skill-card"
                 key={index}
-                style={{ animationDelay: `${index * 0.08}s` }} 
+                style={{ animationDelay: `${index * 0.08}s` }}
               >
                 <div className="msk-icon">{skill.icon}</div>
                 <span className="msk-skill-name">{skill.name}</span>
@@ -131,7 +131,7 @@ const MobileSkills = () => {
         <div className="msk-feature-card anim-slide-up" key={`feature-${activeTab}`}>
           <div className="msk-illustration">
             <div className="msk-glow-ring anim-pulse"></div>
-            
+
             {/* LAPTOP MOCKUP */}
             <div className="msk-laptop anim-float">
               <div className="msk-screen">
@@ -183,6 +183,9 @@ const MobileSkills = () => {
           </div>
         </div>
 
+      </div>
+      <div className="mobile-footer">
+        Designed & Built by <strong>Muhammed Sufiyan Awan</strong>
       </div>
     </div>
   );

@@ -580,7 +580,8 @@ body,
   }
 
   .hero-card {
-    padding-top: 80px; /* Navbar ke liye space */
+    padding-top: 80px;
+    /* Navbar ke liye space */
   }
 
   /* 1. Text ko Left align karein */
@@ -604,7 +605,7 @@ body,
     color: #001F3F;
     -webkit-text-stroke: 0;
   }
-  
+
   .hero-massive-text h1.outline-text {
     color: transparent;
     -webkit-text-stroke: 2px #001F3F;
@@ -655,7 +656,8 @@ body,
 
   /* 3. Image ko Bottom Right par set karein */
   .hero-image-container {
-    height: 55%; /* Image ki height adjust ki */
+    height: 55%;
+    /* Image ki height adjust ki */
     width: 100%;
     left: 50%;
     bottom: 0;
@@ -667,7 +669,8 @@ body,
   .profile-img {
     object-position: bottom right;
     object-fit: contain;
-    transform: scale(1.1) translateX(10%); /* Image ko right shift kiya */
+    transform: scale(1.1) translateX(10%);
+    /* Image ko right shift kiya */
     mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
     -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
   }
@@ -694,7 +697,7 @@ body,
     right: 0;
     width: 100%;
     height: 100%;
-    background-image: 
+    background-image:
       radial-gradient(ellipse at top right, rgba(224, 231, 255, 0.6) 0%, transparent 50%),
       radial-gradient(ellipse at bottom left, rgba(224, 231, 255, 0.6) 0%, transparent 50%);
     z-index: 0;
@@ -719,5 +722,41 @@ html {
 .mobile-contact-wrapper,
 .mobile-letstalk-wrapper {
   scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch; /* iOS par rubber-band effect deta hai */
+  -webkit-overflow-scrolling: touch;
+  /* iOS par rubber-band effect deta hai */
+}
+
+/* =========================================
+   MOBILE FOOTER - UPDATED
+   ========================================= */
+.mobile-footer {
+  text-align: center;
+  padding: 16px 20px;
+  /* Padding thori set ki */
+  font-size: 0.7rem;
+  color: #FFFFFF;
+  /* Text White */
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.5px;
+  line-height: 1.5;
+
+  /* Background aur Design */
+  background-color: #001F3F;
+  /* Navy Blue Background */
+  border-radius: 12px;
+  /* Rounded corners */
+  box-shadow: 0 8px 20px rgba(0, 31, 63, 0.2);
+  /* Soft shadow */
+
+  /* Spacing (Upar aur Neechay) */
+  margin-top: 30px;
+  /* Content se thora gap */
+  margin-bottom: 20px;
+  /* Screen ke bilkul neechay se gap taake upar lage */
+}
+
+.mobile-footer strong {
+  color: #FFFFFF;
+  /* Name bhi White */
+  font-weight: 700;
 }

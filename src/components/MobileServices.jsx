@@ -36,7 +36,7 @@ const MobileServices = ({ onNavigate }) => {
       items: ["Git Version Control", "GitHub Repository Management", "Code Management", "Project Collaboration", "Development Workflow"]
     }
   ];
-  
+
   // Default state: Pehli category khuli hui hogi
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -47,7 +47,7 @@ const MobileServices = ({ onNavigate }) => {
   return (
     <div className="mobile-services-wrapper">
       <div className="mobile-services-content">
-        
+
         {/* HEADER SECTION */}
         <div className="ms-header">
           <span className="ms-tagline">— OUR SERVICES</span>
@@ -63,12 +63,12 @@ const MobileServices = ({ onNavigate }) => {
         {/* ACCORDION LIST */}
         <div className="ms-accordion-list">
           {servicesData.map((service, index) => (
-            <div 
+            <div
               key={index}
               className={`ms-accordion-item ${activeIndex === index ? 'active' : ''}`}
             >
               {/* Accordion Header (Clickable) */}
-              <div 
+              <div
                 className="ms-accordion-header"
                 onClick={() => toggleAccordion(index)}
               >
@@ -96,6 +96,9 @@ const MobileServices = ({ onNavigate }) => {
           ))}
         </div>
 
+      </div>
+      <div className="mobile-footer">
+        Designed & Built by <strong>Muhammed Sufiyan Awan</strong>
       </div>
     </div>
   );

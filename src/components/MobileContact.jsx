@@ -14,14 +14,14 @@ const MobileContact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
       });
-      
+
       const data = await response.json();
       if (data.success) {
         setIsSuccess(true);
@@ -41,7 +41,7 @@ const MobileContact = () => {
       <div className="mc-bg-wave"></div>
 
       <div className="mobile-contact-content">
-        
+
         {/* HEADER */}
         <div className="mc-header anim-fade-up" style={{ animationDelay: '0.1s' }}>
           <span className="mc-tagline">— CONTACT ME</span>
@@ -63,7 +63,7 @@ const MobileContact = () => {
               <strong>programmer.mr.sufiyan@gmail.com</strong>
             </div>
           </a>
-          
+
           <a href="tel:+923322905725" className="mc-info-card anim-fade-up" style={{ animationDelay: '0.3s' }}>
             <div className="mc-icon"><FiPhone /></div>
             <div className="mc-info-text">
@@ -140,6 +140,10 @@ const MobileContact = () => {
           </form>
         </div>
 
+      </div>
+      
+      <div className="mobile-footer">
+        Designed & Built by <strong>Muhammed Sufiyan Awan</strong>
       </div>
     </div>
   );
