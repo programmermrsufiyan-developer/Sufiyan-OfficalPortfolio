@@ -701,3 +701,23 @@ body,
     pointer-events: none;
   }
 }
+
+/* =========================================
+   SMOOTH SCROLLING (CSS)
+   ========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Mobile ke saare wrappers mein smooth scroll aur iOS momentum */
+.mobile-hero-wrapper,
+.mobile-services-wrapper,
+.mobile-skills-wrapper,
+.mobile-projects-wrapper,
+.mobile-about-wrapper,
+.mobile-contact-wrapper,
+.mobile-letstalk-wrapper {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch; /* iOS par rubber-band effect deta hai */
+}

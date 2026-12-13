@@ -1,0 +1,561 @@
+/* =========================================
+   MOBILE SKILLS PAGE - ANIMATED
+   ========================================= */
+
+.mobile-skills-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #F8FAFC;
+    overflow-y: auto;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    z-index: 1;
+    scrollbar-width: none;
+}
+
+.mobile-skills-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+/* Background Waves */
+.bg-wave-top {
+    position: absolute;
+    top: -5%;
+    left: -15%;
+    width: 130%;
+    height: 350px;
+    background: radial-gradient(ellipse at top left, rgba(210, 225, 255, 0.9) 0%, rgba(248, 250, 252, 0) 70%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.bg-wave-bottom {
+    position: absolute;
+    bottom: -5%;
+    right: -15%;
+    width: 130%;
+    height: 350px;
+    background: radial-gradient(ellipse at bottom right, rgba(210, 225, 255, 0.9) 0%, rgba(248, 250, 252, 0) 70%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.mobile-skills-content {
+    position: relative;
+    z-index: 2;
+    padding: 120px 20px 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    min-height: 100%;
+}
+
+/* HEADER */
+.msk-header {
+    text-align: center;
+}
+
+.msk-tagline {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #2563EB;
+    letter-spacing: 2px;
+}
+
+.msk-title {
+    font-size: 2.1rem;
+    line-height: 1.1;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 10px 0 15px;
+}
+
+.msk-title-gradient {
+    background: linear-gradient(90deg, #0F172A, #2563EB);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.msk-subtitle {
+    font-size: 0.85rem;
+    color: #64748B;
+    line-height: 1.5;
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+/* TABS */
+.msk-tabs-container {
+    display: flex;
+    background: #FFFFFF;
+    border-radius: 50px;
+    padding: 6px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    border: 1px solid rgba(15, 23, 42, 0.03);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.msk-tabs-container::-webkit-scrollbar {
+    display: none;
+}
+
+.msk-tab {
+    flex: 1;
+    padding: 10px 12px;
+    border: none;
+    background: transparent;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748B;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Tab active state pop effect */
+.msk-tab:active {
+    transform: scale(0.95);
+}
+
+.msk-tab.active {
+    background: linear-gradient(135deg, #1E3A8A, #0F172A);
+    color: white;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    transform: scale(1.02);
+}
+
+/* SKILLS GRID WITH WATERMARK */
+.msk-grid-container {
+    position: relative;
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.msk-watermark {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Anton', sans-serif;
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: rgba(15, 23, 42, 0.04);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: fadeInWatermark 0.6s ease-out;
+}
+
+.msk-grid {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px 20px;
+    width: 100%;
+}
+
+.msk-skill-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 85px;
+    background: #FFFFFF;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+
+    /* Pop-in Animation */
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+    animation: popIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Tap/Click effect on icons */
+.msk-skill-card:active {
+    transform: scale(0.9);
+}
+
+.msk-icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    display: flex;
+}
+
+.msk-skill-name {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #334155;
+    text-align: center;
+}
+
+/* FEATURE CARD */
+.msk-feature-card {
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Illustration (Laptop Design) */
+.msk-illustration {
+    position: relative;
+    height: 160px;
+    background: #F1F5F9;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.msk-glow-ring {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 2px solid rgba(59, 130, 246, 0.2);
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.15), inset 0 0 20px rgba(59, 130, 246, 0.1);
+    z-index: 1;
+}
+
+.msk-laptop {
+    position: relative;
+    width: 150px;
+    height: 95px;
+    z-index: 2;
+}
+
+/* Laptop Screen jisme code likha hoga */
+.msk-screen {
+  width: 100%; 
+  height: 90px; 
+  background: #0F172A; /* Dark Editor Background */
+  border-radius: 8px 8px 0 0; 
+  border: 4px solid #334155;
+  display: flex; 
+  align-items: flex-start; 
+  justify-content: flex-start; 
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  padding: 8px;
+}
+
+/* Coding Text Formatting */
+.msk-code-text {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Monospace font taake coding jesi lage */
+  font-family: 'Fira Code', 'Courier New', monospace; 
+  font-size: 0.45rem; /* Text chota rakha hai taake laptop mein fit ho */
+  line-height: 1.4;
+  color: #A78BFA; /* Light purple for keywords */
+  text-align: left;
+}
+
+.msk-code-text pre {
+  margin: 0;
+  white-space: pre-wrap; /* Text wrap ho jaye */
+  word-break: break-all;
+}
+
+/* Optional: Syntax highlighting colors for different text parts (basic) */
+.msk-code-text pre::first-line {
+  color: #38BDF8; /* Blueish color for first line */
+}
+
+.msk-code-lines span {
+    height: 5px;
+    background: #3B82F6;
+    border-radius: 2px;
+    display: block;
+}
+
+.msk-code-lines span:nth-child(1) {
+    width: 80%;
+    background: #F7DF1E;
+}
+
+.msk-code-lines span:nth-child(2) {
+    width: 60%;
+    background: #61DAFB;
+}
+
+.msk-code-lines span:nth-child(3) {
+    width: 90%;
+    background: #E34F26;
+}
+
+.msk-code-lines span:nth-child(4) {
+    width: 50%;
+    background: #47A248;
+}
+
+.msk-code-lines span:nth-child(5) {
+    width: 70%;
+    background: #777BB4;
+}
+
+.msk-base {
+    width: 115%;
+    height: 10px;
+    background: #94A3B8;
+    border-radius: 0 0 10px 10px;
+    margin-left: -7.5%;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.msk-floating-icon {
+    position: absolute;
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.15);
+    z-index: 3;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.icon-code {
+    top: 25px;
+    right: 30px;
+    width: 40px;
+    height: 40px;
+    color: #3B82F6;
+    font-size: 1.2rem;
+    transform: rotate(10deg);
+}
+
+.icon-gear {
+    bottom: 30px;
+    left: 30px;
+    width: 35px;
+    height: 35px;
+    font-size: 1.1rem;
+    transform: rotate(-15deg);
+}
+
+.msk-feature-tag {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: #2563EB;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.msk-feature-heading {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.msk-feature-desc {
+    font-size: 0.85rem;
+    color: #64748B;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.msk-feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.msk-feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #334155;
+    font-weight: 600;
+}
+
+.msk-check {
+    color: #2563EB;
+    font-size: 1.1rem;
+}
+
+/* STATS ROW */
+.msk-stats-row {
+    display: flex;
+    justify-content: space-between;
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 15px 10px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    margin-bottom: 20px;
+}
+
+.msk-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    border-right: 1px solid rgba(15, 23, 42, 0.08);
+    text-align: center;
+}
+
+.msk-stat:last-child {
+    border-right: none;
+}
+
+.msk-stat-icon {
+    color: #2563EB;
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+}
+
+.msk-stat strong {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.msk-stat span {
+    font-size: 0.55rem;
+    color: #64748B;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+/* =========================================
+   KEYFRAMES & ANIMATIONS
+   ========================================= */
+
+/* Header Slide Down */
+.anim-slide-down {
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: slideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* General Fade In */
+.anim-fade-in {
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards;
+    animation-delay: 0.2s;
+}
+
+/* Feature Card Slide Up */
+.anim-slide-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Watermark Fade */
+@keyframes fadeInWatermark {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -40%) scale(0.95);
+        filter: blur(4px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* Icons Pop In */
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.8);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Laptop Continuous Float */
+.anim-float {
+    animation: float 5s ease-in-out infinite;
+}
+
+/* Icons Floating with Delays */
+.anim-float-delayed {
+    animation: float 4s ease-in-out infinite 0.5s;
+}
+
+.anim-float-delayed-2 {
+    animation: float 6s ease-in-out infinite 1s;
+}
+
+/* Glow Ring Pulse */
+.anim-pulse {
+    animation: pulseGlow 3s ease-in-out infinite alternate;
+}
+
+/* Keyframes Base */
+@keyframes slideDown {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 30px rgba(59, 130, 246, 0.15), inset 0 0 20px rgba(59, 130, 246, 0.1);
+        border-color: rgba(59, 130, 246, 0.2);
+    }
+
+    100% {
+        box-shadow: 0 0 50px rgba(59, 130, 246, 0.25), inset 0 0 30px rgba(59, 130, 246, 0.2);
+        border-color: rgba(59, 130, 246, 0.4);
+    }
+}

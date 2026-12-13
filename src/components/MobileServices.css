@@ -1,0 +1,214 @@
+/* =========================================
+   MOBILE SERVICES PAGE - PREMIUM ACCORDION
+   ========================================= */
+
+.mobile-services-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  /* Wahi background jesa Home page mein tha */
+  background-image: url('../assets/mobile-bg.png'); 
+  background-size: cover;
+  background-position: top center;
+  background-color: #F8FAFC;
+  overflow-y: auto; /* Scroll allow karein */
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+  z-index: 1;
+}
+
+.mobile-services-content {
+  /* Padding 110px se barha kar 140px kar di taake Navbar se gap bane */
+  padding: 140px 20px 40px 20px; 
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  min-height: 100%;
+}
+
+/* HEADER SECTION */
+.ms-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeUp 0.6s ease-out forwards;
+}
+
+.ms-tagline {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0055FF;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.ms-title {
+  font-size: 2.2rem;
+  line-height: 1.1;
+  font-weight: 800;
+  color: #001F3F;
+  margin-bottom: 15px;
+}
+
+.ms-title-gradient {
+  background: linear-gradient(90deg, #001F3F, #0055FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ms-subtitle {
+  font-size: 0.9rem;
+  color: #6B7280;
+  line-height: 1.5;
+  max-width: 90%;
+}
+
+/* ACCORDION LIST */
+.ms-accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Individual Accordion Item */
+.ms-accordion-item {
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 31, 63, 0.08);
+  box-shadow: 0 4px 15px rgba(0, 31, 63, 0.04);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Active State Styling */
+.ms-accordion-item.active {
+  background: #FFFFFF;
+  border-color: #003366;
+  box-shadow: 0 12px 30px rgba(0, 31, 63, 0.1);
+}
+
+/* Accordion Header (Button) */
+.ms-accordion-header {
+  display: flex;
+  align-items: center;
+  padding: 18px 20px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s ease;
+}
+
+.ms-acc-num {
+  font-family: 'Anton', sans-serif;
+  color: #9CA3AF;
+  font-size: 1.1rem;
+  margin-right: 15px;
+  transition: color 0.3s ease;
+}
+
+.ms-accordion-item.active .ms-acc-num {
+  color: #003366;
+}
+
+.ms-acc-title {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #4B5563;
+  transition: color 0.3s ease;
+}
+
+.ms-accordion-item.active .ms-acc-title {
+  color: #001F3F;
+}
+
+.ms-acc-icon {
+  color: #9CA3AF;
+  font-size: 1.2rem;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+}
+
+/* Icon rotates 180 degrees when active */
+.ms-accordion-item.active .ms-acc-icon {
+  transform: rotate(180deg);
+  color: #003366;
+}
+
+/* Accordion Body (Smooth height animation using CSS Grid trick) */
+.ms-accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ms-accordion-item.active .ms-accordion-body {
+  grid-template-rows: 1fr;
+}
+
+.ms-acc-inner {
+  overflow: hidden;
+  padding: 0 20px;
+  transition: padding 0.4s ease;
+}
+
+.ms-accordion-item.active .ms-acc-inner {
+  padding: 0 20px 20px 20px;
+}
+
+/* Sub-services List */
+.ms-features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid rgba(0, 31, 63, 0.05);
+  padding-top: 15px;
+}
+
+.ms-features-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: #4B5563;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ms-dash {
+  color: #003366;
+  font-weight: 700;
+}
+
+/* Get Started Button */
+.ms-acc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #003366, #001F3F);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0, 31, 63, 0.2);
+  transition: all 0.3s ease;
+}
+
+.ms-acc-btn:active {
+  transform: scale(0.97);
+}
+
+/* Entrance Animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
