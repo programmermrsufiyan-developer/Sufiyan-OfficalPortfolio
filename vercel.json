@@ -17,6 +17,10 @@
       "dest": "server/server.js"
     },
     {
+      "src": "/sitemap.xml",
+      "dest": "/sitemap.xml"
+    },
+    {
       "handle": "filesystem"
     },
     {
